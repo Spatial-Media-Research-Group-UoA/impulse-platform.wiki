@@ -28,7 +28,7 @@ Extension shall specify content-type so content-type/extension association shall
         ]
     }
 
-Data entries are structured according the the semantics of the returned results and per the serving backend's documentation.
+Data entries are structured according to the the semantics of the returned results and per the serving backend's documentation.
 
 ## Searching
 
