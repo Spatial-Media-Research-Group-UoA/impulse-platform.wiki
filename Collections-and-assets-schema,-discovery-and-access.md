@@ -74,7 +74,7 @@ Mandatory:
 
 A single-source-of-truth endpoint, namely, **GET \<platform\_api\_uri\>/collections**, which provides information on all collections available on the platform in the form of an array of entries each containing collection metadata as above.
 
-Data returned by the **GET \<platform\_api\_uri\>/collections** endpoint (as part of a API-response-schema):
+Data returned by the **GET \<platform\_api\_uri\>/collections** endpoint:
 
     [  
         {
@@ -105,6 +105,8 @@ Data returned by the **GET \<platform\_api\_uri\>/collections** endpoint (as par
             "owner_id": "admin@example.com"
         }
     ]
+
+Collection discovery results are always returned as as part of a API-response-schema.
 
 ### Collection information
 
@@ -170,9 +172,7 @@ For each collection, the **GET \<collection URI\>/assets** endpoint provides inf
 
 This approach enables deployment of collection asset discovery services on a per-collection basis, based on simple HTTP-accessible JSON files (i.e., an **assets** file under the collection’s URI), backend-served endpoints, database resources, etc.
 
-Note that the endpoint may return either a API-response-schema or a JSON array, depending on whether it is served by a backend, a plain file, a database, etc. This needs to be handled client-side. In both cases, the data returned are indeed valid JSON by specification \[TODO: ref\].
-
-Data returned by the **GET \<collection URI\>/assets** endpoint (raw or as part of a API-response-schema):
+Data returned by the **GET \<collection URI\>/assets** endpoint:
 
     [
         {
@@ -204,6 +204,8 @@ Data returned by the **GET \<collection URI\>/assets** endpoint (raw or as part 
     ]
 
 Notice that for the first asset a relative resource-schema literal is returned, therefore the asset is identified by resolving the literal against the collection’s URI, while for the second an absolute URI is specified, therefore that asset is accessed directly.
+
+Note that the endpoint may return either a API-response-schema or a JSON array, depending on whether it is served by a backend, a plain file, a database, etc. This needs to be handled client-side. In both cases, the data returned are indeed valid JSON by specification \[TODO: ref\].
 
 ### Asset information
 
