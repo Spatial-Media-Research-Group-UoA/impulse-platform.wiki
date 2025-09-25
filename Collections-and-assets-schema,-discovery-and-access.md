@@ -108,7 +108,7 @@ Data returned by the **GET \<platform\_api\_uri\>/collections** endpoint (as par
 
 ### Collection information
 
-The GET **\<collection_uri\>** endpoint provides information on the collection at the specified URI. The information is provided by the asset service node serving the collection and, as such, it may be different than what is returned by the collection discovery endpoint.
+The **GET \<collection_uri\>** endpoint provides information on the collection at the specified URI. The information is provided by the asset service node serving the collection and, as such, it may be different than what is returned by the collection discovery endpoint.
 
 Data returned by the **GET \<collection_uri\>** endpoint:
 
