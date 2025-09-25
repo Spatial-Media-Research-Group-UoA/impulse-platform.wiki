@@ -108,6 +108,16 @@ Data returned by the **\<platform\_api\_uri\>/collections** endpoint (as part of
         }
     ]
 
+### Collection information
+
+The **\<collection_uri\>** endpoint provides information on the collection at the specified URI. The information is provided by the asset service node serving the collection and, as such, it may be different than what is returned by the collection discovery endpoint.
+
+Data returned by the **\<collection_uri\>** endpoint:
+
+    TODO
+
+Note that the endpoint may return either a API-response-schema or a JSON object, depending on whether it is served by a backend, a plain file, a database, etc. This needs to be handled client-side. In both cases, the data returned are indeed valid JSON by specification \[TODO: ref\].
+
 ## Assets
 
 Digital assets comprising a collection. An asset is uniquely identified by either a literal following resource-schema which is resolved against the collection’s URI, or an absolute URI. This facilitates definition of collections that contain assets either accessible under a common location (e.g., files on a filesystem, blobs in a database, etc.) or each referenced individually and directly (e.g., in case of collections consisting of assets at different locations, each potentially shared among multiple collections).
@@ -198,6 +208,28 @@ Data returned by the **\<collection URI\>/assets** endpoint (raw or as part of a
     ]
 
 Notice that for the first asset a relative resource-schema literal is returned, therefore the asset is identified by resolving the literal against the collection’s URI, while for the second an absolute URI is specified, therefore that asset is accessed directly.
+
+### Asset information
+
+The **\<collection_uri\>/asset/\<asset_id\>** endpoint provides information on the asset with the specified id.
+
+Data returned by the **\<collection_uri\>/asset/\<asset_id\>** endpoint:
+
+    {
+        "assetId": "bad-taste",
+        "title": "Bad Taste",
+        "description": "Bad Taste.",
+        "contentType": "model/gltf-binary",
+        "scale": "1",
+        "assetURI": "http://multiverse.dcarts.uoa.gr:65302/impulse/platform/collections/leuven-extras/BadTaste.glb",
+        "previewURI": "http://multiverse.dcarts.uoa.gr:65302/impulse/platform/collections/leuven-extras/BadTaste.JPG",
+        "contributor": "unknown",
+        "description": "Some bad taste.",
+        "identifier": "0002",
+        "rights": "unknown"
+    }
+
+Note that the endpoint may return either a API-response-schema or a JSON object, depending on whether it is served by a backend, a plain file, a database, etc. This needs to be handled client-side. In both cases, the data returned are indeed valid JSON by specification \[TODO: ref\].
 
 ## Example
 
