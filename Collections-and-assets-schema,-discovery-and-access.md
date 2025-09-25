@@ -50,7 +50,7 @@ All endpoints that return lengthy result sets support pagination. Pagination is 
 
     o=<offset>&c=<count>
 
-Offset and count parameters are positive integers. If count is specified and offset is not then count is ignored. In case of illegal values the entire result set shall be returned.
+Offset and count parameters are positive integers. If offset is not specified then results start at the beginning of the result set. If count is not specified then all results up to the end of the result set are returned. In other words, default values for offset and count are 0 and (l - 1), respectively, where l is the length of the entire result set. In case of illegal values the entire result set shall be returned.
 
 ## Collections
 
