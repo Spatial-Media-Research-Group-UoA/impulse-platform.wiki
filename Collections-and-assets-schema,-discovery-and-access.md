@@ -28,6 +28,8 @@ Extension shall specify content-type so content-type/extension association shall
         ]
     }
 
+Data entries are structured according the the semantics of the returned results and per the serving backend's documentation.
+
 ## Searching
 
 All endpoints that return lengthy result sets support searching. All search pattern values shall be URL-encoded.
