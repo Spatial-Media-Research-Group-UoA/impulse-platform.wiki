@@ -72,11 +72,9 @@ Mandatory:
 
 ### Collection discovery
 
-A single-source-of-truth endpoint, namely, **\<platform\_api\_uri\>/collections**, which provides information on all collections available on the platform in the form of an array of entries each containing collection metadata as above.
+A single-source-of-truth endpoint, namely, GET **\<platform\_api\_uri\>/collections**, which provides information on all collections available on the platform in the form of an array of entries each containing collection metadata as above.
 
-### Collection list example
-
-Data returned by the **\<platform\_api\_uri\>/collections** endpoint (as part of a API-response-schema):
+Data returned by the GET **\<platform\_api\_uri\>/collections** endpoint (as part of a API-response-schema):
 
     [  
         {
@@ -110,9 +108,9 @@ Data returned by the **\<platform\_api\_uri\>/collections** endpoint (as part of
 
 ### Collection information
 
-The **\<collection_uri\>** endpoint provides information on the collection at the specified URI. The information is provided by the asset service node serving the collection and, as such, it may be different than what is returned by the collection discovery endpoint.
+The GET **\<collection_uri\>** endpoint provides information on the collection at the specified URI. The information is provided by the asset service node serving the collection and, as such, it may be different than what is returned by the collection discovery endpoint.
 
-Data returned by the **\<collection_uri\>** endpoint:
+Data returned by the GET **\<collection_uri\>** endpoint:
 
     TODO
 
@@ -168,15 +166,13 @@ Optional:
 
 ### Asset discovery
 
-For each collection, the **\<collection URI\>/assets** endpoint provides information on all assets in the collection in the form of an array of entries each containing asset metadata as above. (It follows that “assets” is a platform-reserved symbol; you cannot have an asset named “assets” as it would conflict with the endpoint.)
+For each collection, the GET **\<collection URI\>/assets** endpoint provides information on all assets in the collection in the form of an array of entries each containing asset metadata as above. (It follows that “assets” is a platform-reserved symbol; you cannot have an asset named “assets” as it would conflict with the endpoint.)
 
 This approach enables deployment of collection asset discovery services on a per-collection basis, based on simple HTTP-accessible JSON files (i.e., an **assets** file under the collection’s URI), backend-served endpoints, database resources, etc.
 
 Note that the endpoint may return either a API-response-schema or a JSON array, depending on whether it is served by a backend, a plain file, a database, etc. This needs to be handled client-side. In both cases, the data returned are indeed valid JSON by specification \[TODO: ref\].
 
-### Asset list example
-
-Data returned by the **\<collection URI\>/assets** endpoint (raw or as part of a API-response-schema):
+Data returned by the GET **\<collection URI\>/assets** endpoint (raw or as part of a API-response-schema):
 
     [
         {
@@ -211,9 +207,9 @@ Notice that for the first asset a relative resource-schema literal is returned, 
 
 ### Asset information
 
-The **\<collection_uri\>/asset/\<asset_id\>** endpoint provides information on the asset with the specified id.
+The GET **\<collection_uri\>/asset/\<asset_id\>** endpoint provides information on the asset with the specified id.
 
-Data returned by the **\<collection_uri\>/asset/\<asset_id\>** endpoint:
+Data returned by the GET **\<collection_uri\>/asset/\<asset_id\>** endpoint:
 
     {
         "assetId": "bad-taste",
