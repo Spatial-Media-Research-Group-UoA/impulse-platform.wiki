@@ -172,8 +172,6 @@ Optional:
 
 For each collection, the **GET \<collection URI\>/assets** endpoint provides information on all assets in the collection in the form of an array of entries each containing asset metadata as above. (It follows that “assets” is a platform-reserved symbol; you cannot have an asset named “assets” as it would conflict with the endpoint.)
 
-This approach enables deployment of collection asset discovery services on a per-collection basis, based on simple HTTP-accessible JSON files (i.e., an **assets** file under the collection’s URI), backend-served endpoints, database resources, etc.
-
 Data returned by the **GET \<collection URI\>/assets** endpoint:
 
     [
@@ -207,7 +205,9 @@ Data returned by the **GET \<collection URI\>/assets** endpoint:
 
 Notice that for the first asset a relative resource-schema literal is returned, therefore the asset is identified by resolving the literal against the collection’s URI, while for the second an absolute URI is specified, therefore that asset is accessed directly.
 
-Note that the endpoint may return either a API-response-schema or a JSON array, depending on whether it is served by a backend, a plain file, a database, etc. This needs to be handled client-side. In both cases, the data returned are indeed valid JSON by specification \[TODO: ref\].
+The results may not include all information available for every asset returned as the backend may not support that when assets are retrieved en masse. For instance, only asset ids may be returned. In that case, the asset information endpoint shall be used on individual assets to retrieve all information available for each one of them at a later stage.
+
+Note that the endpoint may return either a API-response-schema or a JSON array, depending on whether it is served by a backend, a plain file, a database, etc. This needs to be handled client-side. In both cases, the data returned are indeed valid JSON by specification \[TODO: ref\]. This approach enables deployment of collection asset discovery services on a per-collection basis, based on simple HTTP-accessible JSON files (i.e., an **assets** file under the collection’s URI), backend-served endpoints, database resources, etc.
 
 ### Asset information
 
