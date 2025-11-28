@@ -69,7 +69,7 @@ Mandatory:
 |name|||
 |description|||
 |organization|||
-|ownerId|||
+|owner_id|||
 |published|||
 
 ### Collection discovery
@@ -86,7 +86,7 @@ Data returned by the **GET \<platform\_api\_uri\>/collections** endpoint:
             "description": null,
             "published": 1,
             "organization": "KU Leuven",
-            "ownerId": "admin@example.com"
+            "owner_id": "admin@example.com"
         },
         {
             "id": "leuven-glass-slides",
@@ -95,7 +95,7 @@ Data returned by the **GET \<platform\_api\_uri\>/collections** endpoint:
             "description": null,
             "published": 1,
             "organization": "KU Leuven",
-            "ownerId": "admin@example.com"
+            "owner_id": "admin@example.com"
         },
         {
             "id": "leuven-extras",
@@ -132,7 +132,7 @@ Mandatory:
 
 | Item | Definition | Remarks |
 | :---- | :---- | :---- |
-| assetId | Unique ID for the asset within the owner collection. | This is not always available and not always straightforward to derive, especially in cases of aggregate collections containing external assets referenced by absolute assetURIs. No other item among those adopted can be used (the “identifier” is not relevant here as it is more of a DOI referencing the original asset at its authoritative location, may indeed be unique but too cumbersome to use as ID, just like the assetURI.) Needs to be auto-generated or manually specified during mass asset import or individual asset management via the web frontend and admin tools. For consistency, it shall follow id-schema (which can additionally help with auto-generation). |
+| assetID | Unique ID for the asset within the owner collection. | This is not always available and not always straightforward to derive, especially in cases of aggregate collections containing external assets referenced by absolute assetURIs. No other item among those adopted can be used (the “identifier” is not relevant here as it is more of a DOI referencing the original asset at its authoritative location, may indeed be unique but too cumbersome to use as ID, just like the assetURI.) Needs to be auto-generated or manually specified during mass asset import or individual asset management via the web frontend and admin tools. For consistency, it shall follow id-schema (which can additionally help with auto-generation). |
 | assetURI | Absolute or relative URI to actual asset. |  |
 | contentType | Mime-type of the asset with additional internals. |  |
 | previewURI | Absolute or relative URI to asset preview. |  |
@@ -176,7 +176,7 @@ Data returned by the **GET \<collection URI\>/assets** endpoint:
 
     [
         {
-            "assetId": "ancient-temple",
+            "assetID": "ancient-temple",
             "title": "Ancient Temple",
             "description": "Part of an ancient temple.",
             "contentType": "model/gltf-binary",
@@ -189,7 +189,7 @@ Data returned by the **GET \<collection URI\>/assets** endpoint:
             "rights": "unknown"
         },
         {
-            "assetId": "bad-taste",
+            "assetID": "bad-taste",
             "title": "Bad Taste",
             "description": "Bad Taste.",
             "contentType": "model/gltf-binary",
@@ -218,7 +218,7 @@ The **GET \<collection_uri\>/asset/\<asset_id\>** endpoint provides information 
 Data returned by the **GET \<collection_uri\>/asset/\<asset_id\>** endpoint:
 
     {
-        "assetId": "bad-taste",
+        "assetID": "bad-taste",
         "title": "Bad Taste",
         "description": "Bad Taste.",
         "contentType": "model/gltf-binary",
@@ -273,7 +273,7 @@ returns:
 
     [
         {
-            "assetId": "DIGI_0060_0003_000013",
+            "assetID": "DIGI_0060_0003_000013",
             "assetURI": "DIGI_0060_0003_000013/DIGI_0060_0003_000013.jpg",
             "previewURI": "DIGI_0060_0003_000013/DIGI_0060_0003_000013.png",
             "contentType": "image/jpeg",
@@ -294,7 +294,7 @@ returns:
             "type": "Early Print"
         },
         {
-            "assetId": "DIGI_0060_0003_000024",
+            "assetID": "DIGI_0060_0003_000024",
             "assetURI": "DIGI_0060_0003_000024/DIGI_0060_0003_000024.jpg",
             "previewURI": "DIGI_0060_0003_000024/DIGI_0060_0003_000024.png",
             "contentType": "image/jpeg",
