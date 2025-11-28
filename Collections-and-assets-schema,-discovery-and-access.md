@@ -1,6 +1,6 @@
 # Collections and assets schema, discovery and access
 
-Version 3.11, 25/09/2025
+Version 3.11, 28/11/2025
 
 ## Definitions
 
